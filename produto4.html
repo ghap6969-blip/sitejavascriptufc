@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Notebook Gamer Potente — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1200&h=800&fit=crop" alt="Notebook Gamer">
+            </div>
+
+            <div class="product-info-col">
+                <h2>Notebook Gamer Beast X15</h2>
+                <p class="short-desc">
+                    Chega de travar na hora da "team fight"! Com placa de vídeo dedicada e processador de última geração, esse notebook roda tudo no ultra. Tela rápida para você não perder nenhum frame.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 5.999,00</span>
+                    <span class="installments">em até 12x de R$ 499,90 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(4, 'Notebook Gamer Potente', 5999.00, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&h=500&fit=crop')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>Processador:</strong> <span>Intel Core i7 12ª Ger</span></li>
+                        <li><strong>Placa de Vídeo:</strong> <span>RTX 3060 6GB</span></li>
+                        <li><strong>RAM:</strong> <span>16GB DDR4</span></li>
+                        <li><strong>Armazenamento:</strong> <span>SSD 512GB NVMe</span></li>
+                        <li><strong>Tela:</strong> <span>144Hz Full HD</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Seu Carrinho</h3><span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span></div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;"><span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span></div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

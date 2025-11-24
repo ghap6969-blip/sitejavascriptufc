@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carregador Portátil Gigante — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=1200&h=800&fit=crop" alt="Carregador Portátil">
+            </div>
+
+            <div class="product-info-col">
+                <h2>PowerBank Turbo 20.000mAh</h2>
+                <p class="short-desc">
+                    Nunca mais fique sem bateria na rua. Com capacidade gigante, carrega seu celular até 6 vezes! Possui carregamento rápido e duas portas USB para salvar o celular do amigo também.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 229,00</span>
+                    <span class="installments">em até 3x de R$ 76,33 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(9, 'Carregador Portátil Gigante', 229.00, 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500&h=500&fit=crop')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>Capacidade:</strong> <span>20.000 mAh</span></li>
+                        <li><strong>Saída:</strong> <span>USB Turbo QC 3.0</span></li>
+                        <li><strong>Entrada:</strong> <span>USB-C e Micro-USB</span></li>
+                        <li><strong>Indicador:</strong> <span>LED de Bateria</span></li>
+                        <li><strong>Proteção:</strong> <span>Contra curto-circuito</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Seu Carrinho</h3><span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span></div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;"><span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span></div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

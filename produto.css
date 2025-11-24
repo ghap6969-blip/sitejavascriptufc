@@ -1,0 +1,130 @@
+/* produto.css - Design Profissional Arretado */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --primary: #ff6b35;
+    --secondary: #2c3e50;
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+    --text-light: #666;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding-bottom: 60px; /* Espaço para o footer não colar */
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+/* Header Simplificado */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 0; margin-bottom: 30px; border-bottom: 1px solid #eee;
+}
+h1.logo { font-family: 'Poppins', sans-serif; font-size: 1.5rem; color: var(--primary); margin: 0; }
+
+a.back {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--text-light); text-decoration: none; font-weight: 500;
+    transition: color 0.3s;
+}
+a.back:hover { color: var(--primary); }
+
+/* --- Layout do Produto (Grid 2 Colunas) --- */
+.product-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Imagem ocupa um pouco mais */
+    gap: 40px;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    align-items: start;
+}
+
+/* Coluna da Imagem */
+.product-image-col img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+.product-image-col img:hover { transform: scale(1.02); }
+
+/* Coluna de Informações */
+.product-info-col h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+}
+
+.short-desc { font-size: 1.1rem; color: var(--text-light); margin-bottom: 25px; line-height: 1.6; }
+
+.price-tag { margin-bottom: 30px; }
+.price-tag .current {
+    display: block; font-size: 2.5rem; font-weight: 700; color: var(--primary); font-family: 'Poppins', sans-serif;
+}
+.price-tag .installments {
+    display: block; font-size: 0.9rem; color: #888; margin-top: 5px;
+}
+
+/* Botão Comprar */
+.btn-comprar {
+    background: linear-gradient(90deg, #ff6b35 0%, #ff8f00 100%);
+    color: white; border: none; padding: 18px 30px; width: 100%;
+    border-radius: 12px; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+}
+.btn-comprar:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(255, 107, 53, 0.4); }
+
+/* Lista de Especificações */
+.specs-box {
+    margin-top: 30px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+.specs-box h3 { font-size: 1rem; text-transform: uppercase; color: #999; margin-bottom: 15px; letter-spacing: 1px; }
+.specs-list { list-style: none; padding: 0; margin: 0; }
+.specs-list li {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid #e0e0e0; font-size: 0.95rem;
+}
+.specs-list li:last-child { border-bottom: none; }
+.specs-list strong { color: var(--secondary); }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .product-wrapper { grid-template-columns: 1fr; padding: 20px; }
+    .product-info-col h2 { font-size: 1.8rem; }
+}
+
+/* Copie aqui o CSS do Carrinho e Modal do styles.css anterior para garantir que funcione */
+/* (Se você já linkou o styles.css original, não precisa repetir aqui, mas garanta que o modal funcione) */
+.modal-overlay { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s; display: flex; justify-content: flex-end; }
+.modal-overlay.aberto { opacity: 1; visibility: visible; }
+.modal-content { background: white; width: 100%; max-width: 450px; height: 100%; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.4s; }
+.modal-overlay.aberto .modal-content { transform: translateX(0); }
+.modal-header { padding: 25px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.modal-body { flex: 1; padding: 25px; overflow-y: auto; }
+.modal-footer { padding: 25px; background: #fcfcfc; border-top: 1px solid #eee; }
+.item-carrinho { display: flex; align-items: center; margin-bottom: 15px; padding: 10px; border: 1px solid #eee; border-radius: 10px; }
+.item-carrinho img { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; margin-right: 15px; }
+.item-carrinho .detalhes { flex: 1; }
+.cart-float { position: fixed; bottom: 30px; right: 30px; background: var(--secondary); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000; }
+.cart-count { position: absolute; top: -5px; right: -5px; background: #ff6b35; color: white; font-size: 12px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white; }
+.btn-checkout { background: #27ae60; color: white; width: 100%; padding: 15px; border-radius: 12px; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
+.remover { border:none; background:none; cursor: pointer; color: red; font-size:1.2em; margin-left: 10px;}
+.controles button { margin: 0 5px; cursor: pointer; }
+.notificacao-toast { position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--secondary); color: white; padding: 12px 30px; border-radius: 50px; z-index: 3000; transition: all 0.4s; }
+.notificacao-toast.mostrar { transform: translateX(-50%) translateY(0); }

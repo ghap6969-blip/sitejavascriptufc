@@ -1,0 +1,391 @@
+/* styles.css - Versão Arretado Moderno */
+:root {
+    --primary: #ff6b35; /* Laranja Arretado */
+    --primary-dark: #e85d2a;
+    --secondary: #2c3e50; /* Azul Escuro */
+    --bg-color: #f8f9fa; /* Cinza bem clarinho moderno */
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --text-light: #666;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --shadow-hover: 0 15px 35px rgba(255, 107, 53, 0.2);
+    --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif; /* Fonte moderna para leitura */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* --- Header com efeito de Vidro (Glassmorphism) --- */
+header {
+    background: rgba(255, 107, 53, 0.95);
+    backdrop-filter: blur(10px); /* Desfoque atrás */
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+    transition: all 0.3s ease;
+}
+
+header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+
+header h1 {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+nav a:hover { background-color: white; color: var(--primary); transform: translateY(-2px); }
+
+/* --- Barra de Busca Moderna --- */
+.search-container { text-align: center; margin: 30px 0; position: relative; }
+#input-busca {
+    padding: 15px 25px;
+    width: 100%;
+    max-width: 600px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+#input-busca:focus {
+    outline: none;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.25);
+    transform: scale(1.02);
+}
+
+/* --- Banner Hero --- */
+.banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #ff8f00 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin-bottom: 50px;
+    border-radius: 0 0 30px 30px; /* Bordas arredondadas embaixo */
+    box-shadow: var(--shadow);
+}
+.banner h2 { font-family: 'Poppins', sans-serif; font-size: 2.8rem; margin-bottom: 10px; }
+.banner p { font-size: 1.2rem; opacity: 0.9; font-weight: 300; }
+
+/* --- Grid de Produtos --- */
+.produtos-secao h2 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+/* Detalhe visual abaixo do título */
+.produtos-secao h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding-bottom: 20px;
+}
+
+.produto-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação "elástica" */
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.produto-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+}
+
+.produto-card a { text-decoration: none; color: inherit; }
+
+.produto-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Zoom na imagem ao passar o mouse */
+.produto-card:hover img { transform: scale(1.05); }
+
+.produto-info { padding: 25px; }
+
+.produto-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    color: var(--secondary);
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.produto-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    height: 40px; /* Altura fixa para alinhar */
+    overflow: hidden;
+}
+
+.preco {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.preco-antigo {
+    font-size: 0.9rem;
+    color: #bbb;
+    font-weight: 400;
+}
+
+/* Botão Moderno */
+.btn {
+    display: block;
+    background: linear-gradient(90deg, var(--secondary) 0%, #34495e 100%);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.produto-card:hover .btn {
+    background: linear-gradient(90deg, var(--primary) 0%, #ff8f00 100%);
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.desconto {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* Mudei para a esquerda, fica mais chique */
+    background: #ff4757;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+    z-index: 10;
+}
+
+/* Footer */
+footer {
+    background: var(--secondary);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
+
+/* --- CARRINHO FLUTUANTE ANIMADO --- */
+.cart-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.5);
+    z-index: 2000;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: float 3s ease-in-out infinite; /* Flutuando sozinho */
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.cart-float:hover { transform: scale(1.1) rotate(-5deg); animation: none; }
+
+.cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: white;
+    color: var(--primary);
+    font-size: 13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    border: 2px solid var(--primary);
+}
+
+/* Modal Carrinho Moderno */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* Fundo escuro */
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: flex-end; /* Alinha o painel à direita */
+}
+
+.modal-overlay.aberto { opacity: 1; visibility: visible; }
+
+/* O Painel Branco Deslizante */
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%); /* Começa fora da tela */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-overlay.aberto .modal-content { transform: translateX(0); }
+
+.modal-header {
+    padding: 25px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal-header h3 { font-family: 'Poppins', sans-serif; color: var(--secondary); margin: 0; }
+
+.modal-body { flex: 1; padding: 25px; overflow-y: auto; }
+
+.modal-footer { padding: 25px; background: #fcfcfc; border-top: 1px solid #eee; }
+
+/* Itens do Carrinho */
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    background: white;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.2s;
+}
+.item-carrinho:hover { border-color: var(--primary); }
+
+.item-carrinho img { width: 70px; height: 70px; border-radius: 8px; margin-right: 15px; object-fit: cover; }
+.item-carrinho h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--secondary); }
+
+.controles { display: flex; align-items: center; background: #f0f0f0; border-radius: 8px; padding: 2px; }
+.controles button {
+    width: 28px; height: 28px; border: none; background: white; border-radius: 6px;
+    cursor: pointer; font-weight: bold; color: var(--secondary); box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.controles span { margin: 0 10px; font-weight: 600; font-size: 0.9rem; }
+
+.remover { color: #ff4757; opacity: 0.7; transition: 0.2s; }
+.remover:hover { opacity: 1; transform: scale(1.1); }
+
+.btn-checkout {
+    background: #27ae60;
+    color: white;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+    transition: transform 0.2s;
+    margin-top: 15px;
+}
+.btn-checkout:hover { transform: translateY(-2px); background: #219150; }
+
+/* Toast Notification (Aviso que aparece em cima) */
+.notificacao-toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--secondary);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 3000;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Efeito Bouncy */
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.notificacao-toast.mostrar { transform: translateX(-50%) translateY(0); }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .banner h2 { font-size: 2rem; }
+    .produtos-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+    .modal-content { max-width: 100%; }
+}
+@media (max-width: 480px) {
+    .produtos-grid { grid-template-columns: 1fr; }
+}

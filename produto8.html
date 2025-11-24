@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drone 4K Filmador — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.OVCXrGBnFrbxvyk4tPTw1AHaE7?w=2048&h=1365&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Drone 4K">
+            </div>
+
+            <div class="product-info-col">
+                <h2>Drone Explorer 4K GPS</h2>
+                <p class="short-desc">
+                    Veja o mundo de cima! Estável, fácil de pilotar e com uma câmera 4K incrível. Possui GPS para voltar sozinho caso perca o sinal e modos de voo inteligentes para filmagens cinematográficas.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 3.299,00</span>
+                    <span class="installments">em até 12x de R$ 274,90 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(8, 'Drone 4K Filmador', 3299.00, 'https://tse4.mm.bing.net/th/id/OIP.OVCXrGBnFrbxvyk4tPTw1AHaE7?w=2048&h=1365&rs=1&pid=ImgDetMain&o=7&rm=3')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>Câmera:</strong> <span>4K com Gimbal 3 eixos</span></li>
+                        <li><strong>Tempo de Voo:</strong> <span>30 minutos</span></li>
+                        <li><strong>Alcance:</strong> <span>Até 4km</span></li>
+                        <li><strong>GPS:</strong> <span>Retorno Automático</span></li>
+                        <li><strong>Peso:</strong> <span>249g</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Seu Carrinho</h3><span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span></div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;"><span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span></div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

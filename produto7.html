@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Caixa de Som Inteligente — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://images6.kabum.com.br/produtos/fotos/551566/caixa-de-som-jbl-partybox-encore-essential-bluetooth-led-100w-rms-ipx4-preto-58035033_1713885449_gg.jpg" alt="Caixa de Som">
+            </div>
+
+            <div class="product-info-col">
+                <h2>Smart Speaker Bass 360º</h2>
+                <p class="short-desc">
+                    Som potente que preenche o ambiente todo. Controle sua casa inteligente, peça músicas e tire dúvidas apenas com a voz. O design moderno combina com qualquer sala ou quarto.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 449,00</span>
+                    <span class="installments">em até 6x de R$ 74,83 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(7, 'Caixa de Som Inteligente', 449.00, 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&h=500&fit=crop')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>Som:</strong> <span>360º Surround</span></li>
+                        <li><strong>Conexão:</strong> <span>Wi-Fi e Bluetooth</span></li>
+                        <li><strong>Assistente:</strong> <span>Integrado (Voz)</span></li>
+                        <li><strong>Microfones:</strong> <span>3 de longo alcance</span></li>
+                        <li><strong>Alimentação:</strong> <span>Bivolt</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Seu Carrinho</h3><span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span></div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;"><span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span></div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

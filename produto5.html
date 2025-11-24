@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mouse Gamer RGB — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.ghcoSgxA2zwZb1Il67RRDwHaHy?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mouse Gamer">
+            </div>
+
+            <div class="product-info-col">
+                <h2>Mouse Gamer RGB Precision 12K</h2>
+                <p class="short-desc">
+                    A precisão que faltava para o seu headshot. Design ergonômico que não cansa a mão, botões programáveis e aquele RGB que todo gamer respeita. Ajuste o DPI na hora, sem pausas.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 179,00</span>
+                    <span class="installments">em até 3x de R$ 59,66 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(5, 'Mouse Gamer RGB', 179.00, 'https://tse4.mm.bing.net/th/id/OIP.ghcoSgxA2zwZb1Il67RRDwHaHy?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>DPI:</strong> <span>Ajustável até 12.000</span></li>
+                        <li><strong>Botões:</strong> <span>7 Programáveis</span></li>
+                        <li><strong>Iluminação:</strong> <span>RGB Chroma</span></li>
+                        <li><strong>Cabo:</strong> <span>Trançado reforçado</span></li>
+                        <li><strong>Peso:</strong> <span>85g (Ultra leve)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Seu Carrinho</h3><span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span></div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;"><span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span></div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

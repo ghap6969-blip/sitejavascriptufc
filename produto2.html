@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Câmera Profissional 4K — Arretado Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="produto.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">☀️ Arretado Tech</h1>
+            <a class="back" href="loja_virtual_eletronica.html">← Voltar a Loja</a>
+        </header>
+
+        <main class="product-wrapper">
+            <div class="product-image-col">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.HwMJ52xb-CZ--UA6zlqNkgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Câmera Profissional">
+            </div>
+
+            <div class="product-info-col">
+                <h2>Câmera Mirrorless Profissional 4K</h2>
+                <p class="short-desc">
+                    Capture cada detalhe da vida com qualidade de cinema. Essa câmera 4K é perfeita para fotógrafos e videomakers que exigem precisão. Foco automático ultra-rápido e cores vibrantes que dispensam filtros.
+                </p>
+
+                <div class="price-tag">
+                    <span class="current">R$ 5.499,00</span>
+                    <span class="installments">em até 12x de R$ 458,25 sem juros</span>
+                </div>
+
+                <button class="btn-comprar" onclick="adicionarAoCarrinho(2, 'Câmera Profissional 4K', 5499.00, 'https://tse1.mm.bing.net/th/id/OIP.HwMJ52xb-CZ--UA6zlqNkgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')">
+                    Adicionar ao Carrinho 🛒
+                </button>
+
+                <div class="specs-box">
+                    <h3>Ficha Técnica</h3>
+                    <ul class="specs-list">
+                        <li><strong>Resolução:</strong> <span>4K Ultra HD a 60fps</span></li>
+                        <li><strong>Sensor:</strong> <span>Full Frame 24MP</span></li>
+                        <li><strong>ISO:</strong> <span>100 - 51200</span></li>
+                        <li><strong>Conectividade:</strong> <span>Wi-Fi e NFC</span></li>
+                        <li><strong>Tela:</strong> <span>LCD Articulável Touch</span></li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-float" onclick="toggleCarrinho()">🛒 <span class="cart-count" id="cart-count">0</span></div>
+    
+    <div id="modal-carrinho" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Seu Carrinho</h3>
+                <span style="cursor:pointer; font-size: 1.5em;" onclick="toggleCarrinho()">✕</span>
+            </div>
+            <div class="modal-body" id="itens-carrinho"></div>
+            <div class="modal-footer">
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;">
+                    <span>Total:</span> <span style="color:#ff6b35;">R$ <span id="total-carrinho">0,00</span></span>
+                </div>
+                <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido ✅</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
